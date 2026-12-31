@@ -29,6 +29,10 @@
       --intersport-bg: #dbeafe;
       --decathlon: #0284c7;
       --decathlon-bg: #e0f2fe;
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.11);
+      --irun-bg: #ede9fe;
+      --irun-text: #5b21b6;
       --promo-bg: #dc2626;
       --promo-text: #ffffff;
       --warn-bg: #fef3c7;
@@ -63,6 +67,10 @@
       --intersport-bg: rgba(37, 99, 235, 0.22);
       --decathlon: #7dd3fc;
       --decathlon-bg: rgba(2, 132, 199, 0.22);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --irun-bg: rgba(109, 40, 217, 0.24);
+      --irun-text: #ddd6fe;
       --warn-bg: rgba(245, 158, 11, 0.18);
       --warn-text: #fcd34d;
       --score-bg: #f8fafc;
@@ -494,6 +502,30 @@
       color: var(--teal);
     }
 
+    .kicker-livraison {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .shipping-callout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--purple-soft);
+      border: 1px solid color-mix(in srgb, var(--purple) 25%, transparent);
+      color: var(--text);
+      padding: 0.78rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.45;
+    }
+
+    .shipping-callout strong {
+      color: var(--purple);
+    }
+
     .section-head h2 {
       font-size: clamp(1.35rem, 2.2vw, 1.75rem);
       font-weight: 800;
@@ -593,6 +625,11 @@
     .badge-decathlon {
       background: var(--decathlon-bg);
       color: #0369a1;
+    }
+
+    .badge-irun {
+      background: var(--irun-bg);
+      color: var(--irun-text);
     }
 
     .badge-promo {
@@ -905,6 +942,7 @@
         <a class="pill-link" href="#colorees">🎨 Colorées</a>
         <a class="pill-link" href="#general">⚡ Général</a>
         <a class="pill-link" href="#trail">⛰️ Trail</a>
+        <a class="pill-link" href="#livraison">📦 Livraison 974 (≤ 100 €)</a>
       </nav>
 
       <div class="filter-controls" role="region" aria-label="Filtres">
@@ -912,6 +950,7 @@
           <button class="filter-btn active" type="button" data-store="all">Tous</button>
           <button class="filter-btn" type="button" data-store="Intersport.re">Intersport.re</button>
           <button class="filter-btn" type="button" data-store="Decathlon.re">Decathlon.re</button>
+          <button class="filter-btn" type="button" data-store="i-Run.fr">i-Run.fr</button>
         </div>
 
         <div class="filter-group" id="priceFilter" aria-label="Filtrer par prix">
@@ -933,7 +972,7 @@
 
   <main class="container">
     <div class="results-meta">
-      <span id="resultsCount">17 modèles affichés</span>
+      <span id="resultsCount">27 modèles affichés</span>
       <button type="button" class="reset-btn" id="resetFilters">Réinitialiser les filtres</button>
     </div>
 
@@ -973,6 +1012,21 @@
       <div class="cards-grid" id="grid-trail"></div>
     </section>
 
+    <section class="shoe-section" id="livraison">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker kicker-livraison">Section 4 &bull; i-Run.fr</span>
+          <h2>📦 Livraison 100 % La Réunion (≤ 100 € max)</h2>
+          <p class="section-desc">Grosses remises en ligne livrées directement à La Réunion (974) — budget plafonné à 100 € max pour compenser les frais de port.</p>
+        </div>
+        <span class="section-count" id="count-livraison"></span>
+      </div>
+      <div class="shipping-callout">
+        <span>✈️ <strong>i-Run.fr</strong> livre 100 % à La Réunion (974) via <strong>Colissimo Outre-Mer en 5 à 7 jours ouvrés</strong> — frais de port : <strong>4 € par tranche de 50 €</strong> (soit <strong>8 €</strong> pour une paire entre 50 € et 100 €). Budget strictement plafonné à <strong>100 €</strong> pour absorber la livraison.</span>
+      </div>
+      <div class="cards-grid" id="grid-livraison"></div>
+    </section>
+
     <div class="empty-state" id="emptyState">
       <h3>Aucune chaussure ne correspond à ces filtres</h3>
       <p>Essaie d'élargir le budget, le magasin ou de désactiver le filtre Favoris/Promos.</p>
@@ -982,7 +1036,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Prix et stocks relevés le 31 décembre 2026 sur <a href="https://intersport.re/collections/trail-running-chaussures-homme" target="_blank" rel="noopener noreferrer">Intersport.re</a> et <a href="https://decathlon.re/collections/chaussures-de-running" target="_blank" rel="noopener noreferrer">Decathlon.re</a>.</span>
+      <span>Prix et stocks relevés le 31 décembre 2026 sur <a href="https://intersport.re/collections/trail-running-chaussures-homme" target="_blank" rel="noopener noreferrer">Intersport.re</a>, <a href="https://decathlon.re/collections/chaussures-de-running" target="_blank" rel="noopener noreferrer">Decathlon.re</a> et <a href="https://www.i-run.fr/chaussures_homme/" target="_blank" rel="noopener noreferrer">i-Run.fr</a>.</span>
       <span>Page statique perso — Favoris sauvegardés localement dans ton navigateur.</span>
     </div>
   </footer>
@@ -1315,6 +1369,188 @@
         url: "https://intersport.re/collections/trail-running-chaussures-homme/products/nitrel-chaussures-de-trail-homme-new-balancemntr",
         img: "https://intersport.re/cdn/shop/files/mntr-c44-q1_1200x1200.jpg?v=1794460710",
         note: "Poids plume (286 g, drop 6 mm) avec touches vert néon et accroche AT Tread polyvalente pour sentiers mixtes."
+      },
+
+      // Section 4 — Livraison 100 % La Réunion (i-Run.fr • ≤ 100 € max)
+      {
+        id: "irun-puma-deviate-nitro-3",
+        section: "livraison",
+        brand: "Puma",
+        name: "Puma Deviate Nitro 3",
+        color: "Vert menthe / bleu cyan / noir",
+        swatch: "#14b8a6",
+        price: 94.00,
+        origPrice: 170.00,
+        promo: "-44%",
+        score: "9.8/10",
+        tag: "Route Colorée • Pépite -44%",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Puma_m124/Puma-Deviate-Nitro-3_Puma_fiche_141838.html",
+        img: "https://photo.i-run.fr/puma-deviate-nitro-3-chaussures-homme-803813-1-z.jpg",
+        note: "Une des meilleures affaires du moment (-44 %) : mousse Nitro dynamique avec plaque carbone souple et grip PumaGrip redoutable (~102 € livré 974)."
+      },
+      {
+        id: "irun-asics-noosa-tri-16",
+        section: "livraison",
+        brand: "Asics",
+        name: "Asics Noosa Tri 16",
+        color: "Multicolore orange / bleu glacé / lime",
+        swatch: "#f97316",
+        price: 99.00,
+        origPrice: 150.00,
+        promo: "-34%",
+        score: "9.6/10",
+        tag: "Route Colorée • Ultra flashy",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Asics_m1/Asics-Noosa-Tri-16_Asics_fiche_141820.html?v=10",
+        img: "https://photo.i-run.fr/asics-noosa-tri-16-chaussures-homme-835223-1-z.jpg",
+        note: "Look ultra coloré inimitable, poids plume, mousse FF Blast+ dynamique et ultra respirante pour la chaleur réunionnaise (~107 € livré 974)."
+      },
+      {
+        id: "irun-adidas-adizero-sl2",
+        section: "livraison",
+        brand: "Adidas",
+        name: "Adidas Adizero SL 2",
+        color: "Bleu électrique / blanc / corail",
+        swatch: "#2563eb",
+        price: 93.00,
+        origPrice: 130.00,
+        promo: "-28%",
+        score: "9.5/10",
+        tag: "Route Colorée • Polyvalente",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/adidas_m10/adidas-adizero-SL2_adidas_fiche_142189.html?v=19",
+        img: "https://photo.i-run.fr/adidas-adizero-sl2-chaussures-homme-844673-1-z.jpg",
+        note: "Même modèle star qu'en local mais 7 € moins cher et en coloris bleu électrique : ultra polyvalente du footing à la séance rythmée (~101 € livré 974)."
+      },
+      {
+        id: "irun-puma-velocity-nitro-5",
+        section: "livraison",
+        brand: "Puma",
+        name: "Puma Velocity Nitro 5",
+        color: "Rouge-orange vif / gris / blanc",
+        swatch: "#ef4444",
+        price: 98.00,
+        origPrice: 130.00,
+        promo: "-24%",
+        score: "9.4/10",
+        tag: "Route Colorée • Grip PumaGrip",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Puma_m124/Puma-Velocity-Nitro-5_Puma_fiche_147669.html",
+        img: "https://photo.i-run.fr/puma-velocity-nitro-5-chaussures-homme-878814-1-z.jpg",
+        note: "Référence polyvalente au quotidien avec l'une des meilleures accroches sur bitume humide (pluies tropicales !). Très bon amorti durable (~106 € livré 974)."
+      },
+      {
+        id: "irun-hoka-rincon-4",
+        section: "livraison",
+        brand: "Hoka",
+        name: "Hoka Rincon 4",
+        color: "Blanc / corail / jaune néon",
+        swatch: "#fb7185",
+        price: 96.00,
+        origPrice: 130.00,
+        promo: "-26%",
+        score: "9.1/10",
+        tag: "Route Général • Légère",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Hoka-One-One_m143/Hoka-One-One-Rincon-4_Hoka-One-One_fiche_141865.html?v=13",
+        img: "https://photo.i-run.fr/hoka-one-one-rincon-4-chaussures-homme-840926-1-z.jpg",
+        note: "Amorti généreux Hoka dans un gabarit très léger : fluide et agréable pour tes sorties régulières de 20 à 40 km/semaine (~104 € livré 974)."
+      },
+      {
+        id: "irun-brooks-launch-12",
+        section: "livraison",
+        brand: "Brooks",
+        name: "Brooks Launch 12",
+        color: "Noir / jaune néon",
+        swatch: "#facc15",
+        price: 92.00,
+        origPrice: 120.00,
+        promo: "-23%",
+        score: "8.9/10",
+        tag: "Route Général • Dynamique",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Brooks_m2/Brooks-Launch-12_Brooks_fiche_145964.html",
+        img: "https://photo.i-run.fr/brooks-launch-12-chaussures-homme-830746-1-z.jpg",
+        note: "Chaussure tonique et simple, parfaite pour mettre du rythme tout en restant fiable sur les sorties quotidiennes (~100 € livré 974)."
+      },
+      {
+        id: "irun-asics-gel-pulse-17",
+        section: "livraison",
+        brand: "Asics",
+        name: "Asics Gel-Pulse 17",
+        color: "Noir / vert néon / bleu-violet",
+        swatch: "#22c55e",
+        price: 72.00,
+        origPrice: 110.00,
+        promo: "-34%",
+        score: "8.7/10",
+        tag: "Route Général • Meilleur prix",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Running_c23/Asics_m1/Asics-Gel-Pulse-17_Asics_fiche_146733.html?v=02",
+        img: "https://photo.i-run.fr/asics-gel-pulse-17-chaussures-homme-839294-1-z.jpg",
+        note: "Énorme écart avec les 109,99 € en local : même avec 8 € de port Colissimo, elle revient à seulement 80 € livrée à La Réunion !"
+      },
+      {
+        id: "irun-adidas-terrex-agravic-3",
+        section: "livraison",
+        brand: "Adidas",
+        name: "Adidas Terrex Agravic 3",
+        color: "Menthe-turquoise / jaune néon / noir",
+        swatch: "#06b6d4",
+        price: 94.00,
+        origPrice: 140.00,
+        promo: "-32%",
+        score: "9.3/10",
+        tag: "Trail Coloré • Continental™",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Trail_c15/adidas_m10/adidas-Terrex-Agravic-3_adidas_fiche_141668.html",
+        img: "https://photo.i-run.fr/adidas-terrex-agravic-3-chaussures-homme-802268-1-z.jpg",
+        note: "Semelle gomme Continental™ redoutable sur les roches volcaniques mouillées et coloris menthe/néon superbe (~102 € livré 974)."
+      },
+      {
+        id: "irun-asics-trabuco-terra-3",
+        section: "livraison",
+        brand: "Asics",
+        name: "Asics Trabuco Terra 3",
+        color: "Taupe / noir / lime néon",
+        swatch: "#84cc16",
+        price: 99.00,
+        origPrice: 130.00,
+        promo: "-23%",
+        score: "9.3/10",
+        tag: "Trail • -30€ vs local",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Trail_c15/Asics_m1/Asics-Trabuco-Terra-3_Asics_fiche_145372.html?v=05",
+        img: "https://photo.i-run.fr/asics-trabuco-terra-3-chaussures-homme-878984-1-z.jpg",
+        note: "Affichée à 129,99 € en magasin local vs 99 € ici : amorti FF Blast™ et accroche ASICSGRIP™ taillée pour les sentiers péi (~107 € livré 974)."
+      },
+      {
+        id: "irun-nike-acg-pegasus-trail",
+        section: "livraison",
+        brand: "Nike",
+        name: "Nike ACG Pegasus Trail",
+        color: "Noir / blanc",
+        swatch: "#111827",
+        price: 99.00,
+        origPrice: 150.00,
+        promo: "-34%",
+        score: "9.2/10",
+        tag: "Trail • Route-to-Trail",
+        tagWarn: false,
+        store: "i-Run.fr",
+        url: "https://www.i-run.fr/chaussures_homme/Trail_c15/Nike_m6/Nike-ACG-Pegasus-Trail_Nike_fiche_147309.html?v=01",
+        img: "https://photo.i-run.fr/nike-acg-pegasus-trail-chaussures-homme-854794-1-z.jpg",
+        note: "Belle promo (-34 %) sur une vraie valeur sûre hybride route/chemins, confortable et protectrice pour varier les sorties (~107 € livré 974)."
       }
     ];
 
@@ -1377,7 +1613,13 @@
 
     function cardHTML(shoe) {
       const isFav = state.favorites.has(shoe.id);
-      const storeClass = shoe.store === "Intersport.re" ? "badge-intersport" : "badge-decathlon";
+      const storeClass =
+        shoe.store === "Intersport.re"
+          ? "badge-intersport"
+          : shoe.store === "Decathlon.re"
+          ? "badge-decathlon"
+          : "badge-irun";
+      const storeLabel = shoe.store.replace(/\.(re|fr)$/, "");
       const priceClass = shoe.price < 100 ? "price-current under-100" : "price-current";
       return `
         <article class="card" data-id="${shoe.id}">
@@ -1414,7 +1656,7 @@
                 ${shoe.origPrice ? `<span class="price-orig">${formatPrice(shoe.origPrice)}</span>` : ""}
               </div>
               <a class="cta-btn" href="${shoe.url}" target="_blank" rel="noopener noreferrer">
-                Voir sur ${shoe.store.replace(".re", "")} ↗
+                Voir sur ${storeLabel} ↗
               </a>
             </div>
           </div>
@@ -1422,7 +1664,7 @@
     }
 
     function render() {
-      const sections = ["colorees", "general", "trail"];
+      const sections = ["colorees", "general", "trail", "livraison"];
       let totalVisible = 0;
 
       sections.forEach((sec) => {
